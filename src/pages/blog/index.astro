@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout title="Tech Blog - Pi and Chips" description="Helpful articles and tips about technology, repairs, and IT support">
+  <section class="hero">
+    <div class="container">
+      <h1>Tech Blog</h1>
+      <p>Tips, tricks, and insights from our experts</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {sortedPosts.length === 0 ? (
+        <div class="card text-center">
+          <h2 style="color: var(--text-accent); margin-bottom: 1rem;">Coming Soon!</h2>
+          <p style="color: var(--text-secondary);">
+            We're working on exciting tech articles for you. Check back soon for helpful tips and guides!
+          </p>
+        </div>
+      ) : (
+        <div class="blog-list">
+          {sortedPosts.map((post) => (
+            <article class="blog-card">
+              {post.data.image && (
+                <img src={post.data.image} alt={post.data.title} />
+              )}
+              <div class="blog-content">
+                <div class="blog-meta">
+                  {post.data.pubDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })} • {post.data.author}
+                </div>
+                <h2 class="blog-title">
+                  <a href={`/blog/${post.slug}`} style="color: var(--text-primary); text-decoration: none;">
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="blog-excerpt">{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    {post.data.tags.map((tag) => (
+                      <span style="background-color: var(--bg-secondary); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-accent);">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <a href={`/blog/${post.slug}`} class="btn btn-secondary">Read More →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" style="background-color: var(--bg-secondary);">
+    <div class="container text-center">
+      <h2 class="section-title">Need Help?</h2>
+      <p class="section-subtitle">Can't find what you're looking for? Contact us directly!</p>
+      <a href="/contact" class="btn">Contact Our Experts</a>
+    </div>
+  </section>
+</Layout>

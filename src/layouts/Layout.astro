@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Expert IT support and repair services in Buckinghamshire, Bedfordshire, and Hertfordshire. On-site and remote assistance available.' } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav>
+      <div class="container nav-content">
+        <a href="/" class="logo">Pi and Chips</a>
+        <ul>
+          <li><a href="/" class={currentPath === '/' ? 'active' : ''}>Home</a></li>
+          <li><a href="/services" class={currentPath === '/services' ? 'active' : ''}>Services</a></li>
+          <li><a href="/about" class={currentPath === '/about' ? 'active' : ''}>About</a></li>
+          <li><a href="/blog" class={currentPath === '/blog' ? 'active' : ''}>Blog</a></li>
+          <li><a href="/contact" class={currentPath === '/contact' ? 'active' : ''}>Contact</a></li>
+          <li>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+              <span class="theme-icon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>Pi and Chips</h4>
+            <p>Your trusted IT support partner in Buckinghamshire, Bedfordshire, and Hertfordshire. On-site and remote services available.</p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="/services">Services & Pricing</a></li>
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/blog">Tech Blog</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Service Areas</h4>
+            <ul>
+              <li>Buckinghamshire</li>
+              <li>Bedfordshire</li>
+              <li>Hertfordshire</li>
+              <li>Remote Support Nationwide</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} Pi and Chips. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      // Dark mode toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.querySelector('.theme-icon');
+      const html = document.documentElement;
+
+      // Check for saved theme preference or default to light mode
+      const currentTheme = localStorage.getItem('theme') || 'light';
+      html.setAttribute('data-theme', currentTheme);
+      themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+      themeToggle.addEventListener('click', () => {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact Us - Pi and Chips" description="Get in touch with Pi and Chips for a free quote or consultation">
+  <section class="hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Get in touch for a free quote or consultation</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div>
+          <div class="card mb-3">
+            <h2 style="color: var(--text-accent); margin-bottom: 1rem;">📧 Send Us a Message</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+              Fill out the form below and we'll get back to you within 24 hours (usually much faster!).
+            </p>
+
+            <form id="contact-form" method="POST" action="https://api.web3forms.com/submit">
+              <input type="hidden" name="access_key" value="02771366-799c-4cdf-8b5f-330fc4ec9af5" />
+              <input type="hidden" name="subject" value="New Contact Form Submission - Pi and Chips" />
+              <input type="hidden" name="from_name" value="Pi and Chips Website" />
+              <input type="hidden" name="redirect" value="https://ajb3932.github.io/piandchips/contact?success=true" />
+
+              <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe" />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="01234 567890" />
+              </div>
+
+              <div class="form-group">
+                <label for="service">Service Needed *</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service...</option>
+                  <option value="Computer Repair">Computer Repair</option>
+                  <option value="Virus/Malware Removal">Virus/Malware Removal</option>
+                  <option value="Data Recovery">Data Recovery</option>
+                  <option value="Hardware Upgrade">Hardware Upgrade</option>
+                  <option value="Business IT Support">Business IT Support</option>
+                  <option value="Network Setup">Network Setup</option>
+                  <option value="Mobile Device Repair">Mobile Device Repair</option>
+                  <option value="IT Consultation">IT Consultation</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" required placeholder="Describe your issue or question..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <input type="checkbox" name="newsletter" value="yes" style="width: auto; margin-right: 0.5rem;" />
+                  Send me tech tips and special offers
+                </label>
+              </div>
+
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+              <button type="submit" class="btn" id="submit-btn">
+                Send Message
+              </button>
+
+              <div id="form-message" style="margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none;"></div>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="card mb-3">
+            <h3 style="color: var(--text-accent); margin-bottom: 1rem;">📞 Contact Information</h3>
+            <p style="margin-bottom: 1rem;">
+              <strong>Phone:</strong><br/>
+              <a href="tel:01234567890" style="color: var(--text-accent); text-decoration: none;">01234 567890</a>
+            </p>
+            <p style="margin-bottom: 1rem;">
+              <strong>Email:</strong><br/>
+              <a href="mailto:info@piandchips.co.uk" style="color: var(--text-accent); text-decoration: none;">info@piandchips.co.uk</a>
+            </p>
+            <p style="margin-bottom: 1rem;">
+              <strong>Service Areas:</strong><br/>
+              Buckinghamshire<br/>
+              Bedfordshire<br/>
+              Hertfordshire
+            </p>
+            <p>
+              <strong>Hours:</strong><br/>
+              Monday - Friday: 9:00 AM - 6:00 PM<br/>
+              Saturday: 10:00 AM - 4:00 PM<br/>
+              Sunday: Closed
+            </p>
+          </div>
+
+          <div class="card mb-3">
+            <h3 style="color: var(--text-accent); margin-bottom: 1rem;">⚡ Emergency Support</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+              Need urgent help? We offer same-day service for critical issues.
+            </p>
+            <a href="tel:01234567890" class="btn">Call Now: 01234 567890</a>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--text-accent); margin-bottom: 1rem;">💬 What to Expect</h3>
+            <ul style="margin-left: 1.5rem; color: var(--text-secondary); line-height: 2;">
+              <li>Response within 24 hours</li>
+              <li>Free consultation and quote</li>
+              <li>No obligation to proceed</li>
+              <li>Flexible scheduling options</li>
+              <li>On-site service available</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="color: var(--text-accent);">Do you offer free diagnostics?</h3>
+          <p style="color: var(--text-secondary);">
+            Yes! We provide free diagnostics with any paid repair service. If you choose not to proceed with the repair, there is a $49 diagnostic fee.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--text-accent);">How long do repairs take?</h3>
+          <p style="color: var(--text-secondary);">
+            Most repairs are completed within 24-48 hours. Same-day service is available for urgent issues. We'll give you an accurate timeframe after diagnosing your device.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--text-accent);">Do you come to my location?</h3>
+          <p style="color: var(--text-secondary);">
+            Yes! We offer on-site service for both homes and businesses within a 10-mile radius. There's an additional service call fee.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--text-accent);">What payment methods do you accept?</h3>
+          <p style="color: var(--text-secondary);">
+            We accept cash, all major credit cards, debit cards, and business checks. Payment is due upon completion of service.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Check if form was successfully submitted (redirected back with success parameter)
+    const urlParams = new URLSearchParams(window.location.search);
+    const formMessage = document.getElementById('form-message') as HTMLDivElement;
+
+    if (urlParams.get('success') === 'true') {
+      formMessage.style.display = 'block';
+      formMessage.style.backgroundColor = 'var(--bg-secondary)';
+      formMessage.style.color = 'var(--text-primary)';
+      formMessage.style.border = '2px solid var(--text-accent)';
+      formMessage.textContent = '✅ Thank you! Your message has been sent successfully. We\'ll get back to you soon.';
+
+      // Clear the success parameter from URL
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  </script>
+</Layout>
